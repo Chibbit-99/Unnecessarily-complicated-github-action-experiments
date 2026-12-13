@@ -1,20 +1,11 @@
-name: THE MACHINE — Unnecessarily Complicated Hello Protocol
+name: THE MACHINE — Graphical Overload Protocol
 
 on:
   workflow_dispatch:
-    inputs:
-      chaos_level:
-        description: How unnecessarily complicated should this be?
-        required: true
-        type: choice
-        default: maximum
-        options:
-          - maximum
-          - maximum-but-slightly-less-maximum
   push:
     branches: [main]
 
-run-name: "THE MACHINE / ${{ github.event_name }} / ${{ github.run_number }}"
+run-name: "THE MACHINE / graph-overload / run ${{ github.run_number }}"
 
 concurrency:
   group: the-machine-${{ github.ref }}
@@ -23,219 +14,372 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  MACHINE_NAME: "THE MACHINE"
-  EXPECTED_WORKERS: "36"
-
 jobs:
   bootstrap:
-    name: "00 · Initialise the unnecessarily large machine"
+    name: "00 · The single point of unnecessary origin"
     runs-on: ubuntu-latest
     outputs:
       worker_matrix: ${{ steps.plan.outputs.worker_matrix }}
-      region_matrix: ${{ steps.plan.outputs.region_matrix }}
-      run_signature: ${{ steps.plan.outputs.run_signature }}
     steps:
-      - name: Print ceremonial greeting
-        run: |
-          echo "hi"
-          echo "Boot sequence initiated."
-          echo "Run: $GITHUB_RUN_ID / attempt: $GITHUB_RUN_ATTEMPT"
-
-      - name: Construct an unnecessarily elaborate execution plan
+      - name: Initialise the machine
         id: plan
         shell: bash
         run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import itertools, json, os
-          regions = ["north", "south", "east", "west"]
-          subsystems = ["alpha", "beta", "gamma"]
-          workers = ["one", "two", "three"]
-          matrix = [
-              {"region": r, "subsystem": s, "worker": w,
-               "serial": f"{r}-{s}-{w}"}
-              for r, s, w in itertools.product(regions, subsystems, workers)
-          ]
-          print("worker_matrix=" + json.dumps({"include": matrix}, separators=(",", ":")))
-          print("region_matrix=" + json.dumps({"region": regions}, separators=(",", ":")))
-          print("run_signature=" + os.environ.get("GITHUB_RUN_ID", "unknown") + "-HELLO")
-          PY
           echo "hi"
-          echo "Execution plan generated: 4 × 3 × 3 = 36 workers."
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import itertools, json
+          matrix = [{"region": r, "subsystem": s, "worker": w, "serial": f"{r}-{s}-{w}"} for r, s, w in itertools.product(["north","south","east","west"], ["alpha","beta","gamma"], ["one","two","three"]) ]
+          print("worker_matrix=" + json.dumps({"include": matrix}, separators=(",", ":")))
+          PY
 
   worker_fleet:
-    name: "10 · Worker / ${{ matrix.serial }}"
+    name: "01 · Worker fleet / ${{ matrix.serial }}"
     needs: bootstrap
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       max-parallel: 12
       matrix: ${{ fromJSON(needs.bootstrap.outputs.worker_matrix) }}
-    env:
-      REGION: ${{ matrix.region }}
-      SUBSYSTEM: ${{ matrix.subsystem }}
-      WORKER: ${{ matrix.worker }}
-      SERIAL: ${{ matrix.serial }}
     steps:
-      - name: Perform the entire task
+      - name: Execute assigned task
         run: |
           echo "hi"
-          echo "Worker: $SERIAL"
-          echo "Region: $REGION"
-          echo "Subsystem: $SUBSYSTEM"
-          echo "Worker designation: $WORKER"
+          echo "Worker: ${{ matrix.serial }}"
 
-      - name: Manufacture an official-looking receipt
-        shell: bash
-        run: |
-          mkdir -p receipt
-          {
-            echo "hi"
-            echo "serial=$SERIAL"
-            echo "region=$REGION"
-            echo "subsystem=$SUBSYSTEM"
-            echo "worker=$WORKER"
-            echo "run_id=$GITHUB_RUN_ID"
-          } > "receipt/$SERIAL.txt"
-
-      - name: Submit receipt to central bureaucracy
-        uses: actions/upload-artifact@v4
-        with:
-          name: receipt-${{ matrix.serial }}
-          path: receipt/
-          if-no-files-found: error
-          retention-days: 1
-
-  regional_audit:
-    name: "20 · Regional audit / ${{ matrix.region }}"
-    needs: bootstrap
+  continental_dispatch:
+    name: "10 · FAN-OUT · 01 · ${{ matrix.node }}"
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.bootstrap.outputs.region_matrix) }}
+      matrix:
+        node: [north, south, east, west, central, coastal, island, orbital]
     steps:
-      - name: Conduct regional audit
-        env:
-          REGION: ${{ matrix.region }}
+      - name: Say hello and do absolutely nothing else
         run: |
           echo "hi"
-          echo "Auditing region: $REGION"
-          echo "The region has been declared sufficiently hello-shaped."
+          echo "Node: ${{ matrix.node }}"
 
-  subsystem_review:
-    name: "30 · Subsystem review / ${{ matrix.subsystem }}"
+  protocol_forks:
+    name: "10 · FAN-OUT · 02 · ${{ matrix.node }}"
+    needs: [bootstrap]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [alpha, beta, gamma, delta, epsilon, zeta, eta, theta]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  routing_spokes:
+    name: "10 · FAN-OUT · 03 · ${{ matrix.node }}"
     needs: [bootstrap, worker_fleet]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        subsystem: [alpha, beta, gamma]
+        node: [route-01, route-02, route-03, route-04, route-05, route-06, route-07, route-08, route-09, route-10, route-11, route-12]
     steps:
-      - name: Review subsystem
-        env:
-          SUBSYSTEM: ${{ matrix.subsystem }}
+      - name: Say hello and do absolutely nothing else
         run: |
           echo "hi"
-          echo "Reviewing subsystem: $SUBSYSTEM"
-          echo "No further work will be performed."
+          echo "Node: ${{ matrix.node }}"
 
-  cross_region_consensus:
-    name: "40 · Cross-region consensus"
-    needs: [bootstrap, worker_fleet, regional_audit, subsystem_review]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download every worker's paperwork
-        uses: actions/download-artifact@v4
-        with:
-          pattern: receipt-*
-          path: all-receipts
-          merge-multiple: true
-
-      - name: Count the paperwork and reach a conclusion
-        id: census
-        shell: bash
-        run: |
-          echo "hi"
-          count=$(find all-receipts -type f -name '*.txt' | wc -l)
-          echo "receipt_count=$count" >> "$GITHUB_OUTPUT"
-          echo "The central office received $count receipts."
-          test "$count" -eq "$EXPECTED_WORKERS"
-
-      - name: Publish the consensus
-        run: |
-          echo "hi"
-          echo "Consensus reached: all 36 workers have said hello."
-
-  integrity_parity_check:
-    name: "50 · Integrity and parity verification"
+  telemetry_forks:
+    name: "10 · FAN-OUT · 04 · ${{ matrix.node }}"
     needs: [bootstrap, worker_fleet]
-    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [signal-a, signal-b, signal-c, signal-d, signal-e, signal-f, signal-g, signal-h, signal-i, signal-j]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  compliance_fanout:
+    name: "10 · FAN-OUT · 05 · ${{ matrix.node }}"
+    needs: [bootstrap]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [audit-1, audit-2, audit-3, audit-4, audit-5, audit-6]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  parallel_universes:
+    name: "10 · FAN-OUT · 06 · ${{ matrix.node }}"
+    needs: [bootstrap]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [universe-red, universe-blue, universe-green, universe-gold, universe-violet, universe-silver]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  auxiliary_spokes:
+    name: "10 · FAN-OUT · 07 · ${{ matrix.node }}"
+    needs: [bootstrap, worker_fleet]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [aux-01, aux-02, aux-03, aux-04, aux-05, aux-06, aux-07, aux-08]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  sector_north:
+    name: "20 · SECTOR COLLISION · 01 · ${{ matrix.node }}"
+    needs: [continental_dispatch, protocol_forks]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [north-1, north-2, north-3, north-4]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  sector_south:
+    name: "20 · SECTOR COLLISION · 02 · ${{ matrix.node }}"
+    needs: [continental_dispatch, routing_spokes]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [south-1, south-2, south-3, south-4]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  sector_east:
+    name: "20 · SECTOR COLLISION · 03 · ${{ matrix.node }}"
+    needs: [continental_dispatch, telemetry_forks]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [east-1, east-2, east-3, east-4]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  sector_west:
+    name: "20 · SECTOR COLLISION · 04 · ${{ matrix.node }}"
+    needs: [continental_dispatch, compliance_fanout]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [west-1, west-2, west-3, west-4]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  sector_central:
+    name: "20 · SECTOR COLLISION · 05 · ${{ matrix.node }}"
+    needs: [protocol_forks, parallel_universes]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [central-1, central-2, central-3, central-4]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  sector_coastal:
+    name: "20 · SECTOR COLLISION · 06 · ${{ matrix.node }}"
+    needs: [routing_spokes, auxiliary_spokes]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [coastal-1, coastal-2, coastal-3, coastal-4]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  sector_orbital:
+    name: "20 · SECTOR COLLISION · 07 · ${{ matrix.node }}"
+    needs: [telemetry_forks, parallel_universes]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [orbital-1, orbital-2, orbital-3, orbital-4]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  sector_unknown:
+    name: "20 · SECTOR COLLISION · 08 · ${{ matrix.node }}"
+    needs: [compliance_fanout, auxiliary_spokes]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [unknown-1, unknown-2, unknown-3, unknown-4]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  crosslink_amber:
+    name: "30 · CROSS-LINK · 01 · ${{ matrix.node }}"
+    needs: [sector_north, sector_east, sector_central]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [amber-a, amber-b, amber-c, amber-d, amber-e, amber-f]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  crosslink_cobalt:
+    name: "30 · CROSS-LINK · 02 · ${{ matrix.node }}"
+    needs: [sector_south, sector_west, sector_coastal]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [cobalt-a, cobalt-b, cobalt-c, cobalt-d, cobalt-e, cobalt-f]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  crosslink_violet:
+    name: "30 · CROSS-LINK · 03 · ${{ matrix.node }}"
+    needs: [sector_east, sector_orbital, sector_unknown]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [violet-a, violet-b, violet-c, violet-d, violet-e, violet-f]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  crosslink_infinity:
+    name: "30 · CROSS-LINK · 04 · ${{ matrix.node }}"
+    needs: [sector_north, sector_south, sector_orbital]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [infinity-a, infinity-b, infinity-c, infinity-d, infinity-e, infinity-f]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  crosslink_paradox:
+    name: "30 · CROSS-LINK · 05 · ${{ matrix.node }}"
+    needs: [sector_central, sector_coastal, sector_unknown]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [paradox-a, paradox-b, paradox-c, paradox-d, paradox-e, paradox-f]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  crosslink_finality:
+    name: "30 · CROSS-LINK · 06 · ${{ matrix.node }}"
+    needs: [sector_north, sector_west, sector_east, sector_south]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [final-a, final-b, final-c, final-d, final-e, final-f]
+    steps:
+      - name: Say hello and do absolutely nothing else
+        run: |
+          echo "hi"
+          echo "Node: ${{ matrix.node }}"
+
+  finale_north:
+    name: "40 · FINAL BRANCH / NORTH"
+    needs: [crosslink_amber, crosslink_infinity, crosslink_finality, worker_fleet]
     runs-on: ubuntu-latest
     steps:
-      - name: Verify the execution graph did not become sentient
-        env:
-          BOOTSTRAP_RESULT: ${{ needs.bootstrap.result }}
-          WORKER_RESULT: ${{ needs.worker_fleet.result }}
-          SIGNATURE: ${{ needs.bootstrap.outputs.run_signature }}
-        run: |
-          echo "hi"
-          echo "Bootstrap: $BOOTSTRAP_RESULT"
-          echo "Worker fleet: $WORKER_RESULT"
-          echo "Signature: $SIGNATURE"
-          test "$BOOTSTRAP_RESULT" = "success"
-          test "$WORKER_RESULT" = "success"
+      - name: Print the final regional hello
+        run: echo "hi"
 
-  executive_summary:
-    name: "60 · Executive summary"
-    needs: [cross_region_consensus, integrity_parity_check]
-    if: always()
+  finale_south:
+    name: "40 · FINAL BRANCH / SOUTH"
+    needs: [crosslink_cobalt, crosslink_infinity, crosslink_paradox, worker_fleet]
     runs-on: ubuntu-latest
-    outputs:
-      verdict: ${{ steps.verdict.outputs.verdict }}
     steps:
-      - name: Determine the verdict
-        id: verdict
-        env:
-          CONSENSUS_RESULT: ${{ needs.cross_region_consensus.result }}
-          PARITY_RESULT: ${{ needs.integrity_parity_check.result }}
-        run: |
-          echo "hi"
-          if [ "$CONSENSUS_RESULT" = "success" ] && [ "$PARITY_RESULT" = "success" ]; then
-            echo "verdict=UNANIMOUS HELLO" >> "$GITHUB_OUTPUT"
-          else
-            echo "verdict=HELLO-ADJACENT" >> "$GITHUB_OUTPUT"
-          fi
+      - name: Print the final regional hello
+        run: echo "hi"
 
-      - name: Publish the executive summary
-        run: |
-          echo "hi"
-          echo "The official verdict has been calculated."
+  finale_east:
+    name: "40 · FINAL BRANCH / EAST"
+    needs: [crosslink_amber, crosslink_violet, crosslink_finality, worker_fleet]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print the final regional hello
+        run: echo "hi"
+
+  finale_west:
+    name: "40 · FINAL BRANCH / WEST"
+    needs: [crosslink_cobalt, crosslink_violet, crosslink_paradox, worker_fleet]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print the final regional hello
+        run: echo "hi"
 
   grand_finale:
-    name: "99 · Grand finale / declare the hello"
-    needs: [bootstrap, worker_fleet, regional_audit, subsystem_review, cross_region_consensus, integrity_parity_check, executive_summary]
+    name: "99 · The final convergence of all things"
+    needs: [finale_north, finale_south, finale_east, finale_west, crosslink_amber, crosslink_cobalt, crosslink_violet, crosslink_infinity, crosslink_paradox, crosslink_finality]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Print the final declaration
-        env:
-          VERDICT: ${{ needs.executive_summary.outputs.verdict }}
-          WORKERS: ${{ needs.worker_fleet.result }}
-          REGIONS: ${{ needs.regional_audit.result }}
-          SUBSYSTEMS: ${{ needs.subsystem_review.result }}
-          CONSENSUS: ${{ needs.cross_region_consensus.result }}
-          PARITY: ${{ needs.integrity_parity_check.result }}
+      - name: Declare the machine complete
         run: |
           echo "hi"
-          echo ""
-          echo "=============================================="
-          echo "       THE MACHINE HAS SPOKEN"
-          echo "=============================================="
-          echo "Verdict: $VERDICT"
-          echo "Workers: $WORKERS"
-          echo "Regional audits: $REGIONS"
-          echo "Subsystem reviews: $SUBSYSTEMS"
-          echo "Consensus: $CONSENSUS"
-          echo "Integrity: $PARITY"
-          echo "=============================================="
-          echo "The entire system existed to print hi."
+          echo "The graph has become a structural hazard."
+          echo "The entire architecture has successfully said hello."
