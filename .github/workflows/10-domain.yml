@@ -1,0 +1,32 @@
+name: 10 - Domain Fanout
+
+on:
+  workflow_call:
+    inputs:
+      domain:
+        required: true
+        type: string
+      branch_count:
+        required: true
+        type: number
+
+jobs:
+  domain-announcement:
+    name: "${{ inputs.domain }} domain announcement"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "hi"
+
+  subsystem-fanout:
+    name: "${{ inputs.domain }} / subsystem ${{ matrix.subsystem }}"
+    needs: domain-announcement
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        subsystem: [alpha, beta, gamma]
+    uses: ./.github/workflows/20-subsystem.yml
+    with:
+      domain: ${{ inputs.domain }}
+      subsystem: ${{ matrix.subsystem }}
+      worker_count: 3
