@@ -1,14 +1,12 @@
-name: THE MACHINE — Graphical Overload Protocol
+name: THE MACHINE — APOCALYPSE ENGINE / 10x GRAPH COLLAPSE
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
-run-name: "THE MACHINE / graph-overload / run ${{ github.run_number }}"
+run-name: "THE MACHINE / APOCALYPSE PROTOCOL / ${{ github.run_number }}"
 
 concurrency:
-  group: the-machine-${{ github.ref }}
+  group: machine-apocalypse-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -16,370 +14,760 @@ permissions:
 
 jobs:
   bootstrap:
-    name: "00 · The single point of unnecessary origin"
+    name: "00 · THE ORIGIN POINT THAT SHOULD NOT EXIST"
     runs-on: ubuntu-latest
     outputs:
-      worker_matrix: ${{ steps.plan.outputs.worker_matrix }}
+      branch_01: ${{ steps.plan.outputs.branch_01 }}
+      branch_02: ${{ steps.plan.outputs.branch_02 }}
+      branch_03: ${{ steps.plan.outputs.branch_03 }}
+      branch_04: ${{ steps.plan.outputs.branch_04 }}
+      branch_05: ${{ steps.plan.outputs.branch_05 }}
+      branch_06: ${{ steps.plan.outputs.branch_06 }}
+      branch_07: ${{ steps.plan.outputs.branch_07 }}
+      branch_08: ${{ steps.plan.outputs.branch_08 }}
+      branch_09: ${{ steps.plan.outputs.branch_09 }}
+      branch_10: ${{ steps.plan.outputs.branch_10 }}
+      branch_11: ${{ steps.plan.outputs.branch_11 }}
+      branch_12: ${{ steps.plan.outputs.branch_12 }}
+      branch_13: ${{ steps.plan.outputs.branch_13 }}
+      branch_14: ${{ steps.plan.outputs.branch_14 }}
+      branch_15: ${{ steps.plan.outputs.branch_15 }}
+      branch_16: ${{ steps.plan.outputs.branch_16 }}
+      bridge_01: ${{ steps.plan.outputs.bridge_01 }}
+      bridge_02: ${{ steps.plan.outputs.bridge_02 }}
+      bridge_03: ${{ steps.plan.outputs.bridge_03 }}
+      bridge_04: ${{ steps.plan.outputs.bridge_04 }}
+      bridge_05: ${{ steps.plan.outputs.bridge_05 }}
+      bridge_06: ${{ steps.plan.outputs.bridge_06 }}
+      bridge_07: ${{ steps.plan.outputs.bridge_07 }}
+      bridge_08: ${{ steps.plan.outputs.bridge_08 }}
+      bridge_09: ${{ steps.plan.outputs.bridge_09 }}
+      bridge_10: ${{ steps.plan.outputs.bridge_10 }}
+      bridge_11: ${{ steps.plan.outputs.bridge_11 }}
+      bridge_12: ${{ steps.plan.outputs.bridge_12 }}
+      bridge_13: ${{ steps.plan.outputs.bridge_13 }}
+      bridge_14: ${{ steps.plan.outputs.bridge_14 }}
+      bridge_15: ${{ steps.plan.outputs.bridge_15 }}
+      bridge_16: ${{ steps.plan.outputs.bridge_16 }}
     steps:
-      - name: Initialise the machine
+      - name: Convene the Department of Unnecessary Beginnings
         id: plan
         shell: bash
         run: |
           echo "hi"
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import itertools, json
-          matrix = [{"region": r, "subsystem": s, "worker": w, "serial": f"{r}-{s}-{w}"} for r, s, w in itertools.product(["north","south","east","west"], ["alpha","beta","gamma"], ["one","two","three"]) ]
-          print("worker_matrix=" + json.dumps({"include": matrix}, separators=(",", ":")))
+          import json, os
+          out = os.environ['GITHUB_OUTPUT']
+          with open(out, 'a') as f:
+              payload = dict(include=[dict(node='BRANCH-01-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_01=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-02-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_02=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-03-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_03=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-04-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_04=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-05-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_05=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-06-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_06=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-07-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_07=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-08-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_08=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-09-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_09=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-10-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_10=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-11-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_11=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-12-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_12=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-13-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_13=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-14-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_14=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-15-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_15=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRANCH-16-SHARD-%02d' % n) for n in range(1, 11)])
+              print('branch_16=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-01-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_01=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-02-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_02=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-03-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_03=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-04-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_04=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-05-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_05=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-06-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_06=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-07-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_07=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-08-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_08=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-09-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_09=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-10-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_10=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-11-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_11=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-12-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_12=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-13-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_13=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-14-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_14=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-15-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_15=' + json.dumps(payload, separators=(',', ':')), file=f)
+              payload = dict(include=[dict(node='BRIDGE-16-TANGLE-%02d' % n) for n in range(1, 5)])
+              print('bridge_16=' + json.dumps(payload, separators=(',', ':')), file=f)
           PY
-
-  worker_fleet:
-    name: "01 · Worker fleet / ${{ matrix.serial }}"
-    needs: bootstrap
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      max-parallel: 12
-      matrix: ${{ fromJSON(needs.bootstrap.outputs.worker_matrix) }}
-    steps:
-      - name: Execute assigned task
-        run: |
-          echo "hi"
-          echo "Worker: ${{ matrix.serial }}"
-
-  continental_dispatch:
-    name: "10 · FAN-OUT · 01 · ${{ matrix.node }}"
+  branch_01:
+    name: "10 · PRIMARY FRACTURE 01 · ${{ matrix.node }}"
     needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix:
-        node: [north, south, east, west, central, coastal, island, orbital]
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_01) }}
     steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  protocol_forks:
-    name: "10 · FAN-OUT · 02 · ${{ matrix.node }}"
-    needs: [bootstrap]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [alpha, beta, gamma, delta, epsilon, zeta, eta, theta]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  routing_spokes:
-    name: "10 · FAN-OUT · 03 · ${{ matrix.node }}"
-    needs: [bootstrap, worker_fleet]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [route-01, route-02, route-03, route-04, route-05, route-06, route-07, route-08, route-09, route-10, route-11, route-12]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  telemetry_forks:
-    name: "10 · FAN-OUT · 04 · ${{ matrix.node }}"
-    needs: [bootstrap, worker_fleet]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [signal-a, signal-b, signal-c, signal-d, signal-e, signal-f, signal-g, signal-h, signal-i, signal-j]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  compliance_fanout:
-    name: "10 · FAN-OUT · 05 · ${{ matrix.node }}"
-    needs: [bootstrap]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [audit-1, audit-2, audit-3, audit-4, audit-5, audit-6]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  parallel_universes:
-    name: "10 · FAN-OUT · 06 · ${{ matrix.node }}"
-    needs: [bootstrap]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [universe-red, universe-blue, universe-green, universe-gold, universe-violet, universe-silver]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  auxiliary_spokes:
-    name: "10 · FAN-OUT · 07 · ${{ matrix.node }}"
-    needs: [bootstrap, worker_fleet]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [aux-01, aux-02, aux-03, aux-04, aux-05, aux-06, aux-07, aux-08]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  sector_north:
-    name: "20 · SECTOR COLLISION · 01 · ${{ matrix.node }}"
-    needs: [continental_dispatch, protocol_forks]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [north-1, north-2, north-3, north-4]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  sector_south:
-    name: "20 · SECTOR COLLISION · 02 · ${{ matrix.node }}"
-    needs: [continental_dispatch, routing_spokes]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [south-1, south-2, south-3, south-4]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  sector_east:
-    name: "20 · SECTOR COLLISION · 03 · ${{ matrix.node }}"
-    needs: [continental_dispatch, telemetry_forks]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [east-1, east-2, east-3, east-4]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  sector_west:
-    name: "20 · SECTOR COLLISION · 04 · ${{ matrix.node }}"
-    needs: [continental_dispatch, compliance_fanout]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [west-1, west-2, west-3, west-4]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  sector_central:
-    name: "20 · SECTOR COLLISION · 05 · ${{ matrix.node }}"
-    needs: [protocol_forks, parallel_universes]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [central-1, central-2, central-3, central-4]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  sector_coastal:
-    name: "20 · SECTOR COLLISION · 06 · ${{ matrix.node }}"
-    needs: [routing_spokes, auxiliary_spokes]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [coastal-1, coastal-2, coastal-3, coastal-4]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  sector_orbital:
-    name: "20 · SECTOR COLLISION · 07 · ${{ matrix.node }}"
-    needs: [telemetry_forks, parallel_universes]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [orbital-1, orbital-2, orbital-3, orbital-4]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  sector_unknown:
-    name: "20 · SECTOR COLLISION · 08 · ${{ matrix.node }}"
-    needs: [compliance_fanout, auxiliary_spokes]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [unknown-1, unknown-2, unknown-3, unknown-4]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  crosslink_amber:
-    name: "30 · CROSS-LINK · 01 · ${{ matrix.node }}"
-    needs: [sector_north, sector_east, sector_central]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [amber-a, amber-b, amber-c, amber-d, amber-e, amber-f]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  crosslink_cobalt:
-    name: "30 · CROSS-LINK · 02 · ${{ matrix.node }}"
-    needs: [sector_south, sector_west, sector_coastal]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [cobalt-a, cobalt-b, cobalt-c, cobalt-d, cobalt-e, cobalt-f]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  crosslink_violet:
-    name: "30 · CROSS-LINK · 03 · ${{ matrix.node }}"
-    needs: [sector_east, sector_orbital, sector_unknown]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [violet-a, violet-b, violet-c, violet-d, violet-e, violet-f]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  crosslink_infinity:
-    name: "30 · CROSS-LINK · 04 · ${{ matrix.node }}"
-    needs: [sector_north, sector_south, sector_orbital]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [infinity-a, infinity-b, infinity-c, infinity-d, infinity-e, infinity-f]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  crosslink_paradox:
-    name: "30 · CROSS-LINK · 05 · ${{ matrix.node }}"
-    needs: [sector_central, sector_coastal, sector_unknown]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [paradox-a, paradox-b, paradox-c, paradox-d, paradox-e, paradox-f]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  crosslink_finality:
-    name: "30 · CROSS-LINK · 06 · ${{ matrix.node }}"
-    needs: [sector_north, sector_west, sector_east, sector_south]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [final-a, final-b, final-c, final-d, final-e, final-f]
-    steps:
-      - name: Say hello and do absolutely nothing else
-        run: |
-          echo "hi"
-          echo "Node: ${{ matrix.node }}"
-
-  finale_north:
-    name: "40 · FINAL BRANCH / NORTH"
-    needs: [crosslink_amber, crosslink_infinity, crosslink_finality, worker_fleet]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Print the final regional hello
+      - name: Perform the legally mandated greeting
         run: echo "hi"
 
-  finale_south:
-    name: "40 · FINAL BRANCH / SOUTH"
-    needs: [crosslink_cobalt, crosslink_infinity, crosslink_paradox, worker_fleet]
+  branch_02:
+    name: "10 · PRIMARY FRACTURE 02 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_01, branch_05]
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_02) }}
     steps:
-      - name: Print the final regional hello
+      - name: Perform the legally mandated greeting
         run: echo "hi"
 
-  finale_east:
-    name: "40 · FINAL BRANCH / EAST"
-    needs: [crosslink_amber, crosslink_violet, crosslink_finality, worker_fleet]
+  branch_03:
+    name: "10 · PRIMARY FRACTURE 03 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_02, branch_06]
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_03) }}
     steps:
-      - name: Print the final regional hello
+      - name: Perform the legally mandated greeting
         run: echo "hi"
 
-  finale_west:
-    name: "40 · FINAL BRANCH / WEST"
-    needs: [crosslink_cobalt, crosslink_violet, crosslink_paradox, worker_fleet]
+  branch_04:
+    name: "10 · PRIMARY FRACTURE 04 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_03, branch_07]
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_04) }}
     steps:
-      - name: Print the final regional hello
+      - name: Perform the legally mandated greeting
         run: echo "hi"
 
-  grand_finale:
-    name: "99 · The final convergence of all things"
-    needs: [finale_north, finale_south, finale_east, finale_west, crosslink_amber, crosslink_cobalt, crosslink_violet, crosslink_infinity, crosslink_paradox, crosslink_finality]
+  branch_05:
+    name: "10 · PRIMARY FRACTURE 05 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_04, branch_08]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_05) }}
+    steps:
+      - name: Perform the legally mandated greeting
+        run: echo "hi"
+
+  branch_06:
+    name: "10 · PRIMARY FRACTURE 06 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_05, branch_09]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_06) }}
+    steps:
+      - name: Perform the legally mandated greeting
+        run: echo "hi"
+
+  branch_07:
+    name: "10 · PRIMARY FRACTURE 07 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_06, branch_10]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_07) }}
+    steps:
+      - name: Perform the legally mandated greeting
+        run: echo "hi"
+
+  branch_08:
+    name: "10 · PRIMARY FRACTURE 08 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_07, branch_11]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_08) }}
+    steps:
+      - name: Perform the legally mandated greeting
+        run: echo "hi"
+
+  branch_09:
+    name: "10 · PRIMARY FRACTURE 09 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_08, branch_12]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_09) }}
+    steps:
+      - name: Perform the legally mandated greeting
+        run: echo "hi"
+
+  branch_10:
+    name: "10 · PRIMARY FRACTURE 10 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_09, branch_13]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_10) }}
+    steps:
+      - name: Perform the legally mandated greeting
+        run: echo "hi"
+
+  branch_11:
+    name: "10 · PRIMARY FRACTURE 11 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_10, branch_14]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_11) }}
+    steps:
+      - name: Perform the legally mandated greeting
+        run: echo "hi"
+
+  branch_12:
+    name: "10 · PRIMARY FRACTURE 12 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_11, branch_15]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_12) }}
+    steps:
+      - name: Perform the legally mandated greeting
+        run: echo "hi"
+
+  branch_13:
+    name: "10 · PRIMARY FRACTURE 13 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_12, branch_16]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_13) }}
+    steps:
+      - name: Perform the legally mandated greeting
+        run: echo "hi"
+
+  branch_14:
+    name: "10 · PRIMARY FRACTURE 14 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_13, branch_01]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_14) }}
+    steps:
+      - name: Perform the legally mandated greeting
+        run: echo "hi"
+
+  branch_15:
+    name: "10 · PRIMARY FRACTURE 15 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_14, branch_02]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_15) }}
+    steps:
+      - name: Perform the legally mandated greeting
+        run: echo "hi"
+
+  branch_16:
+    name: "10 · PRIMARY FRACTURE 16 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_15, branch_03]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.branch_16) }}
+    steps:
+      - name: Perform the legally mandated greeting
+        run: echo "hi"
+
+  bridge_01:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 01 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_01, branch_06, branch_11, branch_16]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_01) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_02:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 02 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_04, branch_09, branch_14, branch_03]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_02) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_03:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 03 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_07, branch_12, branch_01, branch_06]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_03) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_04:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 04 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_10, branch_15, branch_04, branch_09]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_04) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_05:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 05 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_13, branch_02, branch_07, branch_12]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_05) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_06:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 06 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_16, branch_05, branch_10, branch_15]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_06) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_07:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 07 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_03, branch_08, branch_13, branch_02]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_07) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_08:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 08 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_06, branch_11, branch_16, branch_05]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_08) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_09:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 09 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_09, branch_14, branch_03, branch_08]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_09) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_10:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 10 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_12, branch_01, branch_06, branch_11]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_10) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_11:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 11 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_15, branch_04, branch_09, branch_14]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_11) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_12:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 12 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_02, branch_07, branch_12, branch_01]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_12) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_13:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 13 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_05, branch_10, branch_15, branch_04]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_13) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_14:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 14 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_08, branch_13, branch_02, branch_07]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_14) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_15:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 15 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_11, branch_16, branch_05, branch_10]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_15) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  bridge_16:
+    name: "40 · CROSS-DIMENSIONAL TANGLE 16 · ${{ matrix.node }}"
+    needs: [bootstrap, branch_14, branch_03, branch_08, branch_13]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.bridge_16) }}
+    steps:
+      - name: Acknowledge the existence of the void
+        run: echo "hi"
+
+  council_01:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 01"
+    needs: [bridge_01, bridge_04, bridge_07, bridge_10, bridge_13, bridge_16, branch_01, branch_10]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_02:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 02"
+    needs: [bridge_06, bridge_09, bridge_12, bridge_15, bridge_02, bridge_05, branch_08, branch_01]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_03:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 03"
+    needs: [bridge_11, bridge_14, bridge_01, bridge_04, bridge_07, bridge_10, branch_15, branch_08]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_04:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 04"
+    needs: [bridge_16, bridge_03, bridge_06, bridge_09, bridge_12, bridge_15, branch_06, branch_15]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_05:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 05"
+    needs: [bridge_05, bridge_08, bridge_11, bridge_14, bridge_01, bridge_04, branch_13, branch_06]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_06:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 06"
+    needs: [bridge_10, bridge_13, bridge_16, bridge_03, bridge_06, bridge_09, branch_04, branch_13]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_07:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 07"
+    needs: [bridge_15, bridge_02, bridge_05, bridge_08, bridge_11, bridge_14, branch_11, branch_04]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_08:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 08"
+    needs: [bridge_04, bridge_07, bridge_10, bridge_13, bridge_16, bridge_03, branch_02, branch_11]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_09:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 09"
+    needs: [bridge_09, bridge_12, bridge_15, bridge_02, bridge_05, bridge_08, branch_09, branch_02]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_10:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 10"
+    needs: [bridge_14, bridge_01, bridge_04, bridge_07, bridge_10, bridge_13, branch_16, branch_09]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_11:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 11"
+    needs: [bridge_03, bridge_06, bridge_09, bridge_12, bridge_15, bridge_02, branch_07, branch_16]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_12:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 12"
+    needs: [bridge_08, bridge_11, bridge_14, bridge_01, bridge_04, bridge_07, branch_14, branch_07]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_13:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 13"
+    needs: [bridge_13, bridge_16, bridge_03, bridge_06, bridge_09, bridge_12, branch_05, branch_14]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_14:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 14"
+    needs: [bridge_02, bridge_05, bridge_08, bridge_11, bridge_14, bridge_01, branch_12, branch_05]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_15:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 15"
+    needs: [bridge_07, bridge_10, bridge_13, bridge_16, bridge_03, bridge_06, branch_03, branch_12]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_16:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 16"
+    needs: [bridge_12, bridge_15, bridge_02, bridge_05, bridge_08, bridge_11, branch_10, branch_03]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_17:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 17"
+    needs: [bridge_01, bridge_04, bridge_07, bridge_10, bridge_13, bridge_16, branch_01, branch_10]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_18:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 18"
+    needs: [bridge_06, bridge_09, bridge_12, bridge_15, bridge_02, bridge_05, branch_08, branch_01]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_19:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 19"
+    needs: [bridge_11, bridge_14, bridge_01, bridge_04, bridge_07, bridge_10, branch_15, branch_08]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_20:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 20"
+    needs: [bridge_16, bridge_03, bridge_06, bridge_09, bridge_12, bridge_15, branch_06, branch_15]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_21:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 21"
+    needs: [bridge_05, bridge_08, bridge_11, bridge_14, bridge_01, bridge_04, branch_13, branch_06]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_22:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 22"
+    needs: [bridge_10, bridge_13, bridge_16, bridge_03, bridge_06, bridge_09, branch_04, branch_13]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_23:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 23"
+    needs: [bridge_15, bridge_02, bridge_05, bridge_08, bridge_11, bridge_14, branch_11, branch_04]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_24:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 24"
+    needs: [bridge_04, bridge_07, bridge_10, bridge_13, bridge_16, bridge_03, branch_02, branch_11]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_25:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 25"
+    needs: [bridge_09, bridge_12, bridge_15, bridge_02, bridge_05, bridge_08, branch_09, branch_02]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  council_26:
+    name: "70 · SUPREME ADMINISTRATIVE COUNCIL 26"
+    needs: [bridge_14, bridge_01, bridge_04, bridge_07, bridge_10, bridge_13, branch_16, branch_09]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue an executive acknowledgement of the greeting
+        run: echo "hi"
+
+  terminal_convergence:
+    name: "99 · THE OMNISCIENT EXECUTIVE CONVERGENCE AUTHORITY"
+    needs: [council_01, council_02, council_03, council_04, council_05, council_06, council_07, council_08, council_09, council_10, council_11, council_12, council_13, council_14, council_15, council_16, council_17, council_18, council_19, council_20, council_21, council_22, council_23, council_24, council_25, council_26]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Declare the machine complete
+      - name: Confirm that the architecture has achieved absolutely nothing
         run: |
           echo "hi"
-          echo "The graph has become a structural hazard."
-          echo "The entire architecture has successfully said hello."
+          echo "THE MACHINE HAS CONVERGED."
+          echo "THE GREETING HAS BEEN ACKNOWLEDGED."
+          echo "NO FURTHER ACTION IS AUTHORISED."
+
