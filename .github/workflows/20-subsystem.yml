@@ -1,0 +1,35 @@
+name: 20 - Subsystem Fanout
+
+on:
+  workflow_call:
+    inputs:
+      domain:
+        required: true
+        type: string
+      subsystem:
+        required: true
+        type: string
+      worker_count:
+        required: true
+        type: number
+
+jobs:
+  subsystem-announcement:
+    name: "${{ inputs.domain }} / ${{ inputs.subsystem }} announcement"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "hi"
+
+  worker-fanout:
+    name: "${{ inputs.domain }} / ${{ inputs.subsystem }} / worker ${{ matrix.worker }}"
+    needs: subsystem-announcement
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        worker: [one, two, three]
+    uses: ./.github/workflows/30-worker.yml
+    with:
+      domain: ${{ inputs.domain }}
+      subsystem: ${{ inputs.subsystem }}
+      worker: ${{ matrix.worker }}
