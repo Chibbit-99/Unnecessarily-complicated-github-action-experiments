@@ -1,0 +1,241 @@
+name: THE MACHINE — Unnecessarily Complicated Hello Protocol
+
+on:
+  workflow_dispatch:
+    inputs:
+      chaos_level:
+        description: How unnecessarily complicated should this be?
+        required: true
+        type: choice
+        default: maximum
+        options:
+          - maximum
+          - maximum-but-slightly-less-maximum
+  push:
+    branches: [main]
+
+run-name: "THE MACHINE / ${{ github.event_name }} / ${{ github.run_number }}"
+
+concurrency:
+  group: the-machine-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  MACHINE_NAME: "THE MACHINE"
+  EXPECTED_WORKERS: "36"
+
+jobs:
+  bootstrap:
+    name: "00 · Initialise the unnecessarily large machine"
+    runs-on: ubuntu-latest
+    outputs:
+      worker_matrix: ${{ steps.plan.outputs.worker_matrix }}
+      region_matrix: ${{ steps.plan.outputs.region_matrix }}
+      run_signature: ${{ steps.plan.outputs.run_signature }}
+    steps:
+      - name: Print ceremonial greeting
+        run: |
+          echo "hi"
+          echo "Boot sequence initiated."
+          echo "Run: $GITHUB_RUN_ID / attempt: $GITHUB_RUN_ATTEMPT"
+
+      - name: Construct an unnecessarily elaborate execution plan
+        id: plan
+        shell: bash
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import itertools, json, os
+          regions = ["north", "south", "east", "west"]
+          subsystems = ["alpha", "beta", "gamma"]
+          workers = ["one", "two", "three"]
+          matrix = [
+              {"region": r, "subsystem": s, "worker": w,
+               "serial": f"{r}-{s}-{w}"}
+              for r, s, w in itertools.product(regions, subsystems, workers)
+          ]
+          print("worker_matrix=" + json.dumps({"include": matrix}, separators=(",", ":")))
+          print("region_matrix=" + json.dumps({"region": regions}, separators=(",", ":")))
+          print("run_signature=" + os.environ.get("GITHUB_RUN_ID", "unknown") + "-HELLO")
+          PY
+          echo "hi"
+          echo "Execution plan generated: 4 × 3 × 3 = 36 workers."
+
+  worker_fleet:
+    name: "10 · Worker / ${{ matrix.serial }}"
+    needs: bootstrap
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.worker_matrix) }}
+    env:
+      REGION: ${{ matrix.region }}
+      SUBSYSTEM: ${{ matrix.subsystem }}
+      WORKER: ${{ matrix.worker }}
+      SERIAL: ${{ matrix.serial }}
+    steps:
+      - name: Perform the entire task
+        run: |
+          echo "hi"
+          echo "Worker: $SERIAL"
+          echo "Region: $REGION"
+          echo "Subsystem: $SUBSYSTEM"
+          echo "Worker designation: $WORKER"
+
+      - name: Manufacture an official-looking receipt
+        shell: bash
+        run: |
+          mkdir -p receipt
+          {
+            echo "hi"
+            echo "serial=$SERIAL"
+            echo "region=$REGION"
+            echo "subsystem=$SUBSYSTEM"
+            echo "worker=$WORKER"
+            echo "run_id=$GITHUB_RUN_ID"
+          } > "receipt/$SERIAL.txt"
+
+      - name: Submit receipt to central bureaucracy
+        uses: actions/upload-artifact@v4
+        with:
+          name: receipt-${{ matrix.serial }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 1
+
+  regional_audit:
+    name: "20 · Regional audit / ${{ matrix.region }}"
+    needs: bootstrap
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.bootstrap.outputs.region_matrix) }}
+    steps:
+      - name: Conduct regional audit
+        env:
+          REGION: ${{ matrix.region }}
+        run: |
+          echo "hi"
+          echo "Auditing region: $REGION"
+          echo "The region has been declared sufficiently hello-shaped."
+
+  subsystem_review:
+    name: "30 · Subsystem review / ${{ matrix.subsystem }}"
+    needs: [bootstrap, worker_fleet]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        subsystem: [alpha, beta, gamma]
+    steps:
+      - name: Review subsystem
+        env:
+          SUBSYSTEM: ${{ matrix.subsystem }}
+        run: |
+          echo "hi"
+          echo "Reviewing subsystem: $SUBSYSTEM"
+          echo "No further work will be performed."
+
+  cross_region_consensus:
+    name: "40 · Cross-region consensus"
+    needs: [bootstrap, worker_fleet, regional_audit, subsystem_review]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download every worker's paperwork
+        uses: actions/download-artifact@v4
+        with:
+          pattern: receipt-*
+          path: all-receipts
+          merge-multiple: true
+
+      - name: Count the paperwork and reach a conclusion
+        id: census
+        shell: bash
+        run: |
+          echo "hi"
+          count=$(find all-receipts -type f -name '*.txt' | wc -l)
+          echo "receipt_count=$count" >> "$GITHUB_OUTPUT"
+          echo "The central office received $count receipts."
+          test "$count" -eq "$EXPECTED_WORKERS"
+
+      - name: Publish the consensus
+        run: |
+          echo "hi"
+          echo "Consensus reached: all 36 workers have said hello."
+
+  integrity_parity_check:
+    name: "50 · Integrity and parity verification"
+    needs: [bootstrap, worker_fleet]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the execution graph did not become sentient
+        env:
+          BOOTSTRAP_RESULT: ${{ needs.bootstrap.result }}
+          WORKER_RESULT: ${{ needs.worker_fleet.result }}
+          SIGNATURE: ${{ needs.bootstrap.outputs.run_signature }}
+        run: |
+          echo "hi"
+          echo "Bootstrap: $BOOTSTRAP_RESULT"
+          echo "Worker fleet: $WORKER_RESULT"
+          echo "Signature: $SIGNATURE"
+          test "$BOOTSTRAP_RESULT" = "success"
+          test "$WORKER_RESULT" = "success"
+
+  executive_summary:
+    name: "60 · Executive summary"
+    needs: [cross_region_consensus, integrity_parity_check]
+    if: always()
+    runs-on: ubuntu-latest
+    outputs:
+      verdict: ${{ steps.verdict.outputs.verdict }}
+    steps:
+      - name: Determine the verdict
+        id: verdict
+        env:
+          CONSENSUS_RESULT: ${{ needs.cross_region_consensus.result }}
+          PARITY_RESULT: ${{ needs.integrity_parity_check.result }}
+        run: |
+          echo "hi"
+          if [ "$CONSENSUS_RESULT" = "success" ] && [ "$PARITY_RESULT" = "success" ]; then
+            echo "verdict=UNANIMOUS HELLO" >> "$GITHUB_OUTPUT"
+          else
+            echo "verdict=HELLO-ADJACENT" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish the executive summary
+        run: |
+          echo "hi"
+          echo "The official verdict has been calculated."
+
+  grand_finale:
+    name: "99 · Grand finale / declare the hello"
+    needs: [bootstrap, worker_fleet, regional_audit, subsystem_review, cross_region_consensus, integrity_parity_check, executive_summary]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print the final declaration
+        env:
+          VERDICT: ${{ needs.executive_summary.outputs.verdict }}
+          WORKERS: ${{ needs.worker_fleet.result }}
+          REGIONS: ${{ needs.regional_audit.result }}
+          SUBSYSTEMS: ${{ needs.subsystem_review.result }}
+          CONSENSUS: ${{ needs.cross_region_consensus.result }}
+          PARITY: ${{ needs.integrity_parity_check.result }}
+        run: |
+          echo "hi"
+          echo ""
+          echo "=============================================="
+          echo "       THE MACHINE HAS SPOKEN"
+          echo "=============================================="
+          echo "Verdict: $VERDICT"
+          echo "Workers: $WORKERS"
+          echo "Regional audits: $REGIONS"
+          echo "Subsystem reviews: $SUBSYSTEMS"
+          echo "Consensus: $CONSENSUS"
+          echo "Integrity: $PARITY"
+          echo "=============================================="
+          echo "The entire system existed to print hi."
