@@ -138,7 +138,7 @@ jobs:
 
   branch_02:
     name: "10 · PRIMARY FRACTURE 02 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_01, branch_05]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -150,7 +150,7 @@ jobs:
 
   branch_03:
     name: "10 · PRIMARY FRACTURE 03 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_02, branch_06]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -162,7 +162,7 @@ jobs:
 
   branch_04:
     name: "10 · PRIMARY FRACTURE 04 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_03, branch_07]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -174,7 +174,7 @@ jobs:
 
   branch_05:
     name: "10 · PRIMARY FRACTURE 05 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_04, branch_08]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -186,7 +186,7 @@ jobs:
 
   branch_06:
     name: "10 · PRIMARY FRACTURE 06 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_05, branch_09]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -198,7 +198,7 @@ jobs:
 
   branch_07:
     name: "10 · PRIMARY FRACTURE 07 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_06, branch_10]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -210,7 +210,7 @@ jobs:
 
   branch_08:
     name: "10 · PRIMARY FRACTURE 08 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_07, branch_11]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -222,7 +222,7 @@ jobs:
 
   branch_09:
     name: "10 · PRIMARY FRACTURE 09 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_08, branch_12]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -234,7 +234,7 @@ jobs:
 
   branch_10:
     name: "10 · PRIMARY FRACTURE 10 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_09, branch_13]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -246,7 +246,7 @@ jobs:
 
   branch_11:
     name: "10 · PRIMARY FRACTURE 11 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_10, branch_14]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -258,7 +258,7 @@ jobs:
 
   branch_12:
     name: "10 · PRIMARY FRACTURE 12 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_11, branch_15]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -270,7 +270,7 @@ jobs:
 
   branch_13:
     name: "10 · PRIMARY FRACTURE 13 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_12, branch_16]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -282,7 +282,7 @@ jobs:
 
   branch_14:
     name: "10 · PRIMARY FRACTURE 14 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_13, branch_01]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -294,7 +294,7 @@ jobs:
 
   branch_15:
     name: "10 · PRIMARY FRACTURE 15 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_14, branch_02]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -306,7 +306,7 @@ jobs:
 
   branch_16:
     name: "10 · PRIMARY FRACTURE 16 · ${{ matrix.node }}"
-    needs: [bootstrap, branch_15, branch_03]
+    needs: [bootstrap]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
