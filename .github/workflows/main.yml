@@ -1,6 +1,8 @@
 name: THE MACHINE — APOCALYPSE ENGINE / 10x GRAPH COLLAPSE
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 run-name: "THE MACHINE / APOCALYPSE PROTOCOL / ${{ github.run_number }}"
