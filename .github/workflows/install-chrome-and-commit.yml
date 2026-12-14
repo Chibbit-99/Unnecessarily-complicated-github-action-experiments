@@ -1,0 +1,60 @@
+name: Install Chrome and commit binaries
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chrome-binary-commit
+  cancel-in-progress: false
+
+jobs:
+  install-and-commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Install Google Chrome
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget ca-certificates
+          wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
+          google-chrome --version
+
+      - name: Archive Chrome installation
+        run: |
+          mkdir -p chrome-binary
+          # GitHub rejects individual files larger than 100 MB, so split the
+          # archive into 90 MB chunks. Reassemble with: cat chrome-install.tar.gz.part-* > chrome-install.tar.gz
+          sudo tar -C /opt/google -czf - chrome | split -b 90m - chrome-binary/chrome-install.tar.gz.part-
+          printf '%s\n' "Google Chrome installed on Ubuntu GitHub Actions." \
+            "Reassemble: cat chrome-install.tar.gz.part-* > chrome-install.tar.gz" \
+            "Extract: tar -xzf chrome-install.tar.gz" \
+            "The archive contains opt/google/chrome." \
+            "System libraries are not included; the target machine needs compatible dependencies." \
+            > chrome-binary/README.txt
+          du -sh chrome-binary
+          ls -lh chrome-binary
+
+      - name: Commit Chrome files to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chrome-binary/
+          if git diff --cached --quiet; then
+            echo "No Chrome binary changes to commit."
+            exit 0
+          fi
+          git commit -m "Add installed Google Chrome binaries"
+          git push origin HEAD:main
